@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --fg: #0b1220;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-inter), system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: #14b89a; color: #fff; }
+
+@layer components {
+  .container-lg { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700; }
+  .btn-secondary { @apply inline-flex items-center gap-2 rounded-full border border-brand-700 bg-white px-6 py-3 text-sm font-semibold text-brand-700 transition hover:bg-brand-50; }
+  .btn-accent { @apply inline-flex items-center gap-2 rounded-full bg-accent-400 px-6 py-3 text-sm font-semibold text-ink-900 shadow-soft transition hover:bg-accent-500; }
+  .section-pad { @apply py-20 md:py-28; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-800; }
+  .h-display { @apply font-display tracking-tight text-ink-900; }
+  .link-underline { @apply relative after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-accent-400 after:transition-all hover:after:w-full; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1 hover:shadow-soft; }
+}
+
+.mask-fade-b { mask-image: linear-gradient(to bottom, black 70%, transparent 100%); }
+.gradient-soft { background: linear-gradient(180deg, #ecfdf9 0%, #ffffff 60%); }
+.gradient-hero { background: linear-gradient(115deg, rgba(12,116,104,0.92) 0%, rgba(14,92,84,0.82) 55%, rgba(7,60,55,0.88) 100%); }
+.gradient-band { background: linear-gradient(90deg, #ecfdf9 0%, #fffaeb 100%); }
+
+.grid-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(12,116,104,0.12) 1px, transparent 0);
+  background-size: 22px 22px;
+}
